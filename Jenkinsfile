@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'linux' }
+    agent any
 
     tools {
         maven 'Maven-3.9'   // must match the name in Global Tool Configuration
