@@ -6,9 +6,13 @@ pipeline {
         jdk 'JDK-17'        // must match the name in Global Tool Configuration
     }
 
+    triggers {
+        cron('TZ=Asia/Kolkata\nH 9 * * 1-5')
+    }
+
     options {
         timestamps()
-        timeout(time: 30, unit: 'MINUTES')
+        timeout(time: 30, unit: 'SECONDS')
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
