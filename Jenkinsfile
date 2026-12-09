@@ -47,5 +47,19 @@ pipeline {
             archiveArtifacts artifacts: 'target/screenshots/**, target/logs/**',
                              allowEmptyArchive: true
         }
+
+        unstable {
+                emailext to: 'ivandanarattan@gmail.com',
+                         subject: "UNSTABLE: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                         body: "Some tests failed. Build: ${env.BUILD_URL}\nAllure report: ${env.BUILD_URL}allure",
+                         attachLog: true
+            }
+
+            failure {
+                emailext to: 'ivandanarattan@gmail.com',
+                         subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                         body: "The build failed. Check the console: ${env.BUILD_URL}console",
+                         attachLog: true
+            }
     }
 }
