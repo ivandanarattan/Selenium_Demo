@@ -12,7 +12,7 @@ pipeline {
 
     options {
         timestamps()
-        timeout(time: 30, unit: 'SECONDS')
+        timeout(time: 300, unit: 'SECONDS')
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
