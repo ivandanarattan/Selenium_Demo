@@ -7,7 +7,7 @@ pipeline {
     }
 
     triggers {
-        cron('TZ=Asia/Kolkata\n30 23 * * 1-5')
+        cron('TZ=Asia/Kolkata\nH 11 * * 1-5')
     }
 
     options {
