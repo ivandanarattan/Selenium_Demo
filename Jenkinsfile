@@ -6,9 +6,9 @@ pipeline {
         jdk 'JDK-17'        // must match the name in Global Tool Configuration
     }
 
-    triggers {
+    /* triggers {
         cron('TZ=Asia/Kolkata\nH 11 * * *')
-    }
+    } */
 
     options {
         timestamps()
