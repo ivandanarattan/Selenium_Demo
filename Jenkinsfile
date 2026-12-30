@@ -25,7 +25,7 @@ pipeline {
         stage('Build and Test') {
             steps {
                 withCredentials([
-                                    string(credentialsId: 'greenkart-standard-password', variable: 'STANDARD_USER_PASSWORD'),
+
                                     string(credentialsId: 'greenkart-admin-password', variable: 'ADMIN_USER_PASSWORD')
                                 ]) {
                                     sh "mvn -B clean test -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Dmaven.test.failure.ignore=true"
