@@ -3,6 +3,7 @@ package com.GreenCart.framework.utils;
 import io.qameta.allure.Allure;
 import io.qameta.allure.model.Status;
 import org.testng.Assert;
+import org.testng.asserts.Assertion;
 
 import java.util.Objects;
 
@@ -24,5 +25,13 @@ public final class Verify {
         Allure.step(message + " | condition: [" + condition + "]",
                 condition ? Status.PASSED : Status.FAILED);
         Assert.assertTrue(condition, message);
+    }
+
+
+    public static void assertContainsText(String actualtext,String expectedText) {
+        Assert.assertEquals(actualtext, expectedText);
+
+
+
     }
 }

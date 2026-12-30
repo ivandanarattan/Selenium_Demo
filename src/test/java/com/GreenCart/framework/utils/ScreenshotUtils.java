@@ -1,6 +1,5 @@
 package com.GreenCart.framework.utils;
 
-import com.GreenCart.framework.pages.CartPage;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;

@@ -1,15 +1,13 @@
-package com.GreenCart.tests;
+package com.GreenCart.tests.GreenKartTest;
 
 import com.GreenCart.framework.base.BaseTest;
 import com.GreenCart.framework.driver.DriverManager;
-import com.GreenCart.framework.pages.CartPage;
-import com.GreenCart.framework.pages.GreenKartHomePage;
+import com.GreenCart.framework.pages.GreenKartPages.CartPage;
+import com.GreenCart.framework.pages.GreenKartPages.GreenKartHomePage;
 import com.GreenCart.framework.utils.Verify;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
-import io.qameta.allure.*;
 
-import org.testng.Assert;
 import org.testng.annotations.Test;
 @Feature("Cart")
 public class CartTests extends BaseTest {

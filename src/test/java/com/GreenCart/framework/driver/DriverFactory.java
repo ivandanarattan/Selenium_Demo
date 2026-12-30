@@ -7,14 +7,19 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class DriverFactory {
+
+    private static final Logger log = LoggerFactory.getLogger(DriverFactory.class);
 
     public static WebDriver create() {
         String browser = ConfigManager.get("browser");
         boolean headless = Boolean.parseBoolean(ConfigManager.get("headless"));
 
         WebDriver driver;
+        log.info("browser initialization started");
         if (browser.equals("firefox")) {
             FirefoxOptions options = new FirefoxOptions();
             if (headless) options.addArguments("-headless");
@@ -26,6 +31,7 @@ public class DriverFactory {
         }
 
         driver.manage().window().maximize();
+        log.info(" browser launched successfully");
         DriverManager.set(driver);
         return driver;
     }

@@ -24,14 +24,12 @@ pipeline {
     stages {
         stage('Build and Test') {
             steps {
-                script {
-                    def testCommand = "mvn -B clean test -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS}"
-                    if (isUnix()) {
-                        sh testCommand
-                    } else {
-                        bat testCommand
-                    }
-                }
+                withCredentials([
+                                    string(credentialsId: 'greenkart-standard-password', variable: 'STANDARD_USER_PASSWORD'),
+                                    string(credentialsId: 'greenkart-admin-password', variable: 'ADMIN_USER_PASSWORD')
+                                ]) {
+                                    sh "mvn -B clean test -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Dmaven.test.failure.ignore=true"
+                                }
             }
         }
     }

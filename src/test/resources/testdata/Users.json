@@ -1,0 +1,12 @@
+[
+
+  {
+
+    "role": "admin",
+    "username": "rahulshettyacademy",
+    "passwordEnv": "ADMIN_USER_PASSWORD",
+    "expectedToLogin": false
+  }
+]
+
+

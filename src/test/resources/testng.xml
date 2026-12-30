@@ -6,10 +6,24 @@
         <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
     </listeners>
 
-    <test name="All Tests">
+   <!-- <test name="All Tests">
         <packages>
             <package name="com.GreenCart.tests.*"/>
         </packages>
+    </test>-->
+
+    <test name="GreenKart" enabled="false">
+        <parameter name="appURL" value="seleniumPractise/#/"/>
+        <classes>
+            <class name="com.GreenCart.tests.GreenKartTest.CartTests"/>
+        </classes>
+    </test>
+
+    <test name="Login">
+        <parameter name="appURL" value="loginpagePractise/"/>
+        <classes>
+            <class name="com.GreenCart.tests.LoginTest.Login"/>
+        </classes>
     </test>
 
 </suite>

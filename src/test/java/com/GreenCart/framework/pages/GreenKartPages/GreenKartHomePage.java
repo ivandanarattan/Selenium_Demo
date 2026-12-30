@@ -1,4 +1,4 @@
-package com.GreenCart.framework.pages;
+package com.GreenCart.framework.pages.GreenKartPages;
 
 import com.GreenCart.framework.base.BasePage;
 import io.qameta.allure.Step;

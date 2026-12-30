@@ -1,10 +1,9 @@
-package com.GreenCart.tests;
+package com.GreenCart.tests.GreenKartTest;
 
 import com.GreenCart.framework.base.BaseTest;
 import com.GreenCart.framework.driver.DriverManager;
 import com.GreenCart.framework.utils.Verify;
 import io.qameta.allure.Description;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class SmokeTest extends BaseTest {
