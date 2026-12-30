@@ -12,7 +12,7 @@ pipeline {
 
     options {
         timestamps()
-        timeout(time: 300, unit: 'SECONDS')
+        timeout(time: 30, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '20'))
     }
 
@@ -28,7 +28,7 @@ pipeline {
 
                                     string(credentialsId: 'greenkart-admin-password', variable: 'ADMIN_USER_PASSWORD')
                                 ]) {
-                                    sh "mvn -B clean test -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Dmaven.test.failure.ignore=true"
+                                    bat "mvn -B clean test -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Dmaven.test.failure.ignore=true"
                                 }
             }
         }
